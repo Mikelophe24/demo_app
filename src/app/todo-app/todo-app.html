@@ -1,0 +1,35 @@
+<h2>Todo List (Signals)</h2>
+
+<input type="text" placeholder="Tìm kiếm..." (input)="setSearch($any($event.target).value)" />
+
+<div>
+  <button (click)="setFilter('all')" [ngClass]="{ active: filter() === 'all' }">All</button>
+  <button (click)="setFilter('active')" [ngClass]="{ active: filter() === 'active' }">
+    Active
+  </button>
+  <button (click)="setFilter('completed')" [ngClass]="{ active: filter() === 'completed' }">
+    Completed
+  </button>
+</div>
+
+<p>Tổng: {{ totalCount() }} | Hoàn thành: {{ completedCount() }}</p>
+
+<ul>
+  <li *ngFor="let todo of visibleTodos()">
+    <label>
+      <input type="checkbox" [checked]="todo.completed" (change)="toggle(todo.id)" />
+      <span [ngClass]="{ done: todo.completed }">
+        {{ todo.title }}
+      </span>
+    </label>
+  </li>
+</ul>
+
+<input
+  #todoInput
+  type="text"
+  placeholder="Thêm todo..."
+  (keyup.enter)="addTodo(todoInput.value); todoInput.value = ''"
+/>
+
+<button (click)="addTodo(todoInput.value); todoInput.value = ''">+  </button>
